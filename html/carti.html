@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cărți — Lumea Cărților</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #f5f0e8;
+            --parchment: #ede4d0;
+            --ink: #1a1209;
+            --brown-dark: #3d2b1f;
+            --brown-mid: #7a4f3a;
+            --brown-light: #c09060;
+            --gold: #c8973a;
+            --gold-light: #e8c070;
+            --red-accent: #8b2020;
+            --shadow: rgba(26, 18, 9, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--cream);
+            color: var(--ink);
+            font-family: 'Crimson Pro', Georgia, serif;
+            font-size: 18px;
+            line-height: 1.75;
+            background-image:
+                radial-gradient(ellipse at 10% 20%, rgba(200, 151, 58, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse at 90% 80%, rgba(139, 32, 32, 0.05) 0%, transparent 60%);
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .page-wrapper {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* HEADER */
+        .site-header {
+            padding: 48px 0 32px;
+            text-align: center;
+            border-bottom: 1px solid var(--brown-light);
+        }
+        .site-header::after {
+            content: '❧';
+            display: block;
+            font-size: 28px;
+            color: var(--gold);
+            margin-top: 16px;
+            opacity: 0.7;
+        }
+        .site-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 900;
+            color: var(--brown-dark);
+        }
+        .site-title span { color: var(--gold); font-style: italic; }
+        .site-tagline {
+            font-size: 1rem;
+            font-style: italic;
+            color: var(--brown-mid);
+            margin-top: 8px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* NAV */
+        .site-nav {
+            background: var(--brown-dark);
+            margin: 0 -24px;
+            padding: 0 24px;
+        }
+        .site-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+        }
+        .site-nav ul li a {
+            display: block;
+            padding: 14px 28px;
+            color: var(--parchment);
+            text-decoration: none;
+            font-family: 'Crimson Pro', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s ease, background 0.3s ease;
+        }
+        .site-nav ul li a:link { color: var(--parchment); }
+        .site-nav ul li a:visited { color: var(--brown-light); }
+        .site-nav ul li a:hover { color: var(--gold-light); background: rgba(200, 151, 58, 0.12); }
+        .site-nav ul li a:active { color: var(--cream); background: rgba(200, 151, 58, 0.25); }
+        .site-nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+        .site-nav ul li a:hover::after { width: 60%; }
+
+        /* MAIN */
+        .main-content { padding: 52px 0; }
+
+        .page-hero {
+            text-align: center;
+            margin-bottom: 56px;
+            padding-bottom: 48px;
+            border-bottom: 1px solid var(--parchment);
+        }
+        .page-hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--brown-dark);
+            margin-bottom: 16px;
+        }
+        .page-hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--brown-mid);
+            font-size: 1.05rem;
+            font-style: italic;
+        }
+
+        /* GENRE TABS */
+        .genre-nav {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        .genre-tag {
+            padding: 6px 20px;
+            border: 1px solid var(--brown-light);
+            border-radius: 30px;
+            font-size: 0.85rem;
+            color: var(--brown-mid);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+        }
+        .genre-tag:link, .genre-tag:visited { color: var(--brown-mid); }
+        .genre-tag:hover { background: var(--brown-dark); color: var(--cream); border-color: var(--brown-dark); }
+        .genre-tag.active { background: var(--gold); color: var(--brown-dark); border-color: var(--gold); font-weight: 600; }
+
+        /* BOOKS GRID */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 64px;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .book-card {
+            background: var(--parchment);
+            border: 1px solid rgba(122, 79, 58, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        .book-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 50px var(--shadow);
+        }
+
+        .book-cover {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .book-cover.c1 { background: linear-gradient(135deg, #2d1b0e, #5c3320); }
+        .book-cover.c2 { background: linear-gradient(135deg, #0e2d1b, #1f5c33); }
+        .book-cover.c3 { background: linear-gradient(135deg, #1b0e2d, #33205c); }
+        .book-cover.c4 { background: linear-gradient(135deg, #2d1b0e, #8b4513); }
+        .book-cover.c5 { background: linear-gradient(135deg, #0e1b2d, #1a3a5c); }
+        .book-cover.c6 { background: linear-gradient(135deg, #2d0e0e, #7a2020); }
+
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            inset: 10px;
+            border: 1px solid rgba(200, 151, 58, 0.3);
+            border-radius: 3px;
+            pointer-events: none;
+        }
+
+        .book-body { padding: 20px; }
+        .book-body h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--brown-dark);
+            margin-bottom: 4px;
+        }
+        .book-author {
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        .book-desc {
+            font-size: 0.9rem;
+            color: var(--brown-mid);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+        .book-genre-tag {
+            display: inline-block;
+            padding: 3px 12px;
+            background: rgba(200, 151, 58, 0.12);
+            border: 1px solid rgba(200, 151, 58, 0.3);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--brown-mid);
+            letter-spacing: 0.05em;
+        }
+
+        /* INFO BLOCK */
+        .info-block {
+            background: var(--brown-dark);
+            color: var(--parchment);
+            padding: 40px 48px;
+            border-radius: 8px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+        .info-stat .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+            display: block;
+        }
+        .info-stat .label {
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--brown-light);
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: var(--brown-dark);
+            color: var(--parchment);
+            padding: 40px 24px;
+            text-align: center;
+            margin: 0 -24px;
+        }
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        .footer-links a:link, .footer-links a:visited { color: var(--brown-light); text-decoration: none; font-size: 0.9rem; letter-spacing: 0.06em; transition: color 0.2s; }
+        .footer-links a:hover { color: var(--gold-light); }
+        .footer-links a:active { color: var(--cream); }
+        .site-footer p { font-size: 0.9rem; opacity: 0.6; margin-bottom: 8px; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-hero { animation: fadeInUp 0.6s ease both; }
+
+        @media (max-width: 700px) {
+            .site-nav ul { flex-direction: column; }
+            .info-block { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <div class="site-header">
+        <h1 class="site-title">Lumea <span>Cărților</span></h1>
+        <p class="site-tagline">Cunoaștere · Imaginație · Cultură</p>
+    </div>
+
+    <nav class="site-nav">
+        <ul>
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="carti.html">Cărți</a></li>
+            <li><a href="autori.html">Autori</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+
+        <div class="page-hero">
+            <h2>Cărți</h2>
+            <p>Există multe tipuri de cărți: educative, artistice, științifice. Fiecare volum este o lume în sine, așteptând să fie descoperită.</p>
+        </div>
+
+        <!-- GENRE FILTER -->
+        <div class="genre-nav">
+            <a href="#" class="genre-tag active">Toate</a>
+            <a href="#" class="genre-tag">Roman</a>
+            <a href="#" class="genre-tag">Poezie</a>
+            <a href="#" class="genre-tag">Dramaturgie</a>
+            <a href="#" class="genre-tag">Literatură universală</a>
+            <a href="#" class="genre-tag">Știință</a>
+            <a href="#" class="genre-tag">Filosofie</a>
+        </div>
+
+        <!-- STATS -->
+        <div class="info-block">
+            <div class="info-stat">
+                <span class="num">240+</span>
+                <span class="label">Titluri în colecție</span>
+            </div>
+            <div class="info-stat">
+                <span class="num">18</span>
+                <span class="label">Genuri literare</span>
+            </div>
+            <div class="info-stat">
+                <span class="num">85+</span>
+                <span class="label">Autori reprezentați</span>
+            </div>
+        </div>
+
+        <!-- BOOKS GRID -->
+        <div class="books-grid">
+
+            <div class="book-card">
+                <div class="book-cover c1">📖</div>
+                <div class="book-body">
+                    <h3>Moromeții</h3>
+                    <div class="book-author">Marin Preda</div>
+                    <p class="book-desc">Saga familiei Moromete, un portret al țăranului român în fața schimbărilor istorice inevitabile.</p>
+                    <span class="book-genre-tag">Roman</span>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-cover c2">📗</div>
+                <div class="book-body">
+                    <h3>Ion</h3>
+                    <div class="book-author">Liviu Rebreanu</div>
+                    <p class="book-desc">Drama unui țăran transilvan sfâșiat între dragostea de pământ și dragostea de femeie.</p>
+                    <span class="book-genre-tag">Roman realist</span>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-cover c3">📘</div>
+                <div class="book-body">
+                    <h3>Enigma Otiliei</h3>
+                    <div class="book-author">George Călinescu</div>
+                    <p class="book-desc">Un roman balzacian al lumii burgheze bucureștene, cu personaje memorabile și intrigă fascinantă.</p>
+                    <span class="book-genre-tag">Roman balzacian</span>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-cover c4">📙</div>
+                <div class="book-body">
+                    <h3>Ultima noapte de dragoste...</h3>
+                    <div class="book-author">Camil Petrescu</div>
+                    <p class="book-desc">Autenticitate și introspecție într-un roman al lucidității și al iubirii imposibile.</p>
+                    <span class="book-genre-tag">Roman psihologic</span>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-cover c5">📕</div>
+                <div class="book-body">
+                    <h3>Luceafărul</h3>
+                    <div class="book-author">Mihai Eminescu</div>
+                    <p class="book-desc">Poemul filosofic capodoperă al literaturii române, o meditație despre condiția geniului.</p>
+                    <span class="book-genre-tag">Poezie</span>
+                </div>
+            </div>
+
+            <div class="book-card">
+                <div class="book-cover c6">📓</div>
+                <div class="book-body">
+                    <h3>O scrisoare pierdută</h3>
+                    <div class="book-author">I. L. Caragiale</div>
+                    <p class="book-desc">Comedia satirică prin excelență a literaturii române, o oglindă a societății politice.</p>
+                    <span class="book-genre-tag">Dramaturgie</span>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <ul class="footer-links">
+            <li><a href="index.html">Acasă</a></li>
+            <li><a href="carti.html">Cărți</a></li>
+            <li><a href="autori.html">Autori</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <p>© 2026 Lumea Cărților · Toate drepturile rezervate</p>
+    </footer>
+
+</div>
+
+</body>
+</html>
